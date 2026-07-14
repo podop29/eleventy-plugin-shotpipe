@@ -1,0 +1,22 @@
+{
+  "name": "eleventy-plugin-shotpipe",
+  "version": "0.1.0",
+  "description": "Dynamic Open Graph images for Eleventy via Shotpipe — zero build-time cost. URLs are signed locally at build time and rendered lazily on first crawler hit.",
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "eleventy",
+    "eleventy-plugin",
+    "og-image",
+    "open-graph",
+    "social-image",
+    "shotpipe"
+  ],
+  "homepage": "https://shotpipe.io",
+  "license": "MIT"
+}
