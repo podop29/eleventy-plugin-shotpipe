@@ -1,6 +1,6 @@
 {
   "name": "eleventy-plugin-shotpipe",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Dynamic Open Graph images for Eleventy via Shotpipe — zero build-time cost. URLs are signed locally at build time and rendered lazily on first crawler hit.",
   "main": "index.js",
   "bin": {
@@ -8,17 +8,28 @@
   },
   "files": [
     "index.js",
-    "bin/"
+    "bin/",
+    "LICENSE"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/podop29/eleventy-plugin-shotpipe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/podop29/eleventy-plugin-shotpipe/issues"
+  },
   "engines": {
     "node": ">=18"
   },
   "keywords": [
     "eleventy",
     "eleventy-plugin",
+    "11ty",
     "og-image",
+    "og-image-plugin",
     "open-graph",
     "social-image",
+    "social-cards",
     "shotpipe"
   ],
   "homepage": "https://shotpipe.io",
