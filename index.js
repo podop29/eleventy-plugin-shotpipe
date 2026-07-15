@@ -11,8 +11,14 @@
 // Zero dependencies. CJS so it works in every Eleventy version.
 
 const crypto = require('node:crypto')
+const fs = require('node:fs')
 
 const DEFAULT_BASE_URL = 'https://shotpipe.io'
+
+/** sha256 of a local file — the content-addressed id of a logo. Local, sync, no network. */
+function logoHashOfFile(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex')
+}
 
 // Canonicalization mirrors the server (src/signing.ts): sorted keys, strict
 // RFC 3986 encoding, `sig` excluded. Must stay byte-identical to it.
@@ -46,6 +52,11 @@ function signedOgUrl(opts, config) {
   if (template) params.template = String(template)
   if (opts.author) params.author = String(opts.author)
   if (opts.tag) params.tag = String(opts.tag)
+  const accent = opts.accent ?? config.accent
+  if (accent) params.accent = String(accent)
+  // logoHash is precomputed once in ogImagesPlugin so builds stay network-free.
+  const logoHash = opts.logoHash ?? config.logoHash
+  if (logoHash) params.logo = String(logoHash)
   for (const dim of ['w', 'h', 'dpr']) {
     if (opts[dim] !== undefined) params[dim] = String(opts[dim])
   }
@@ -69,6 +80,11 @@ function ogImagesPlugin(eleventyConfig, options = {}) {
   for (const field of ['key', 'secret']) {
     if (!options[field]) throw new Error(`eleventy-plugin-shotpipe: missing required option "${field}"`)
   }
+  // Hash the site's logo file once, here, not per page. Run `shotpipe-upload-logo`
+  // once so the server has these bytes; the reference then costs nothing at build.
+  if (options.logo && !options.logoHash) {
+    options.logoHash = logoHashOfFile(options.logo)
+  }
   eleventyConfig.addShortcode('ogImageUrl', function (titleOrOpts, author, tag) {
     const opts =
       typeof titleOrOpts === 'object' && titleOrOpts !== null
@@ -80,3 +96,4 @@ function ogImagesPlugin(eleventyConfig, options = {}) {
 
 module.exports = ogImagesPlugin
 module.exports.signedOgUrl = signedOgUrl
+module.exports.logoHashOfFile = logoHashOfFile

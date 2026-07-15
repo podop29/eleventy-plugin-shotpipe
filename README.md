@@ -28,7 +28,38 @@ That's it.
 
 ## Options
 
-Plugin options: `key`, `secret` (required — get them at [shotpipe.io](https://shotpipe.io)); `template` (default template for all pages); `baseUrl` (only for self-hosted instances — defaults to `https://shotpipe.io`).
+Plugin options: `key`, `secret` (required — get them at [shotpipe.io](https://shotpipe.io)); `template` (default template for all pages); `accent` (brand color as a hex value, e.g. `'#0ea5a4'` — recolors every template); `baseUrl` (only for self-hosted instances — defaults to `https://shotpipe.io`).
+
+```js
+eleventyConfig.addPlugin(require('eleventy-plugin-shotpipe'), {
+  key: process.env.SHOTPIPE_KEY,
+  secret: process.env.SHOTPIPE_SECRET,
+  template: 'terminal',
+  accent: '#0ea5a4',   // your brand color, applied to all templates
+})
+```
+
+Per-page override: pass `accent` (and any other option) to `signedOgUrl({ title, accent: '#ff6600' }, opts)`.
+
+## Your logo
+
+Add your logo to every OG image. Point the plugin at a local PNG/JPG:
+
+```js
+eleventyConfig.addPlugin(require('eleventy-plugin-shotpipe'), {
+  key: process.env.SHOTPIPE_KEY,
+  secret: process.env.SHOTPIPE_SECRET,
+  logo: './src/assets/logo.png',
+})
+```
+
+Then upload it **once** (and again only when the logo changes):
+
+```sh
+SHOTPIPE_KEY=... SHOTPIPE_SECRET=... npx shotpipe-upload-logo ./src/assets/logo.png
+```
+
+That's it. The plugin references the logo by its content hash — computed locally, so your builds stay network-free — and the image is embedded server-side at render (never fetched). PNG or JPG only; the logo is per-*site*, so one key can back many sites, each with its own.
 
 Shortcode forms:
 

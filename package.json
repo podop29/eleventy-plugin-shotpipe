@@ -3,8 +3,12 @@
   "version": "0.1.0",
   "description": "Dynamic Open Graph images for Eleventy via Shotpipe — zero build-time cost. URLs are signed locally at build time and rendered lazily on first crawler hit.",
   "main": "index.js",
+  "bin": {
+    "shotpipe-upload-logo": "bin/upload-logo.js"
+  },
   "files": [
-    "index.js"
+    "index.js",
+    "bin/"
   ],
   "engines": {
     "node": ">=18"
